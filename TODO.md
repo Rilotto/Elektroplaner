@@ -95,6 +95,9 @@
 
 ## 0.8.8 – Wünsche vom Aufmaß
 - [ ] Mehrfachkombination: alle Teile bekommen eine gemeinsame Montagehöhe, gemessen vom obersten Punkt der Kombination; oben sitzt immer der Schalter (Nutzerwunsch 25.10.2026)
+- [ ] Serien-Wechselschalter (Doppelwechselschalter) als Schaltertyp: zwei Lampen einzeln von zwei Stellen; Wippe 1/2 wie beim Serienschalter, Schaltbild mit vier Korrespondierenden, Leitung NYM-J 5×1,5 zwischen den Schaltstellen, eigene Materialzeile; Prüfung „zwei Schaltstellen“ erkennt ihn als gültig (Anlass: zwei Serienschalter an denselben Lampen ergaben eine falsche Schaltung, 12.12.2026)
+- [ ] FI-LS (Kombigerät FI + LS in einem, RCBO) im Verteiler: eigenes Gerät mit 2 TE, Charakteristik + Nennstrom (z. B. B16), 30 mA, Typ A/F; im Stromkreis als Schutz wählbar, ersetzt dann LS + FI-Zuordnung; ein Gerät in Stromkreisliste, Materialliste und TE-Zählung; Hinweis, wenn ein FI-LS mehr als einen Stromkreis versorgt
+- [ ] Verbraucher und Nennleistung: an Elementen (Steckdose, Geräteanschluss, Leuchte …) Verbraucher eintragen (Name, Nennleistung in W, optional Gleichzeitigkeit), Summe je Stromkreis mit Vergleich zur Absicherung (z. B. B16 ≈ 3,7 kW bei 230 V) und Hinweis bei Überschreitung, Summe je Verteiler; Anzeige in der Stromkreisliste; Grundlage für den Spannungsfall in 0.10
 
 ## 0.8.7 – Fenster und Türen innen bemessen (erledigt)
 - [x] Abstände von der inneren Raumecke (ganze Raumseite) statt von der Wandachse, beschriftet links/rechts bzw. oben/unten; bei Innenwänden wählbar, in welchem Raum gemessen
