@@ -131,17 +131,18 @@
 - [ ] Später: Notizen in ④ Ausgabe (Liste, optional Nadeln im Plan)
 - [ ] Später: Foto an Notiz (mit den Fotos aus 0.9), Notiz an ein Element hängen
 
-## 0.8.9 – Start, Projekte und Einführung (Konzept: `KONZEPT-START-HILFE.md`; Einführung auf Wunsch vom 14.12.2026 aus 0.13 vorgezogen)
-- [ ] Startseite „Projekte“: beim ersten Start, wenn kein Projekt offen ist, und über Projektname ▾ → „Alle Projekte“; Projektkarten (Name, Adresse, Projektart, Etagen, zuletzt geändert, Sync-Status), Aktionen Öffnen · Duplizieren · Als Vorlage speichern · Sicherung speichern · Archivieren · Löschen; Suche/Sortierung ab 5 Projekten
-- [ ] Erster Start ohne Projekte: „Beispiel ansehen“ · „Eigenes Projekt anlegen“ · „Sicherung öffnen“, ein Satz zur App, Hinweis „ersetzt keine Elektrofachkraft“
-- [ ] Neues Projekt mit Voreinstellungen (eine Seite, alles mit Vorgaben): Name/Adresse, Projektart (Neubau = nur Soll; Sanierung startet in der Ist-Aufnahme; Erweiterung), Etagen KG/EG/OG/DG mit Raumhöhe/Deckenstärke und Hauptverteiler-Etage, Verdrahtung, Standardhöhen; Felder für Bauweise (0.9) und Ausstattung (0.12) wachsen später dazu
-- [ ] „Meine Standards“: Voreinstellungen als Vorlage speichern (Höhen, Wandtypen, Verdrahtung, Rechenvorgaben; keine Wände/Elemente), beim Anlegen wählbar
-- [ ] Beispielprojekt direkt in der App (aus `beispiele/`), öffnet als eigenes Projekt
-- [ ] Hilfe-Gerüst: ☰ → „Hilfe und Wissen“ mit Suche und Querverweisen, Artikel als Markdown in `hilfe/` (offline über den Service Worker, im Test-Artifact eingebettet); erste Artikel: Bedienung (Gesten, Werkzeuge, Arbeitsschritte, Ist/Soll/Umbau, feste Maße, Notizen, Sicherung/Sync) und Schaltungen mit Schaltbild (Aus, Serie, Wechsel, Doppel-Wechsel, Kreuz, Taster); „Warum?“ an Hinweisen, wo ein Artikel existiert
-- [ ] Erste-Schritte-Liste im Seitenfeld eines neuen Projekts, hakt sich selbst ab; je Punkt „Zeig mir wie“ (hebt Werkzeug/Reiter/Knopf hervor, ein Satz); ausblendbar, im Menü wieder erreichbar
-- [ ] Leere Zustände mit einem Satz und dem passenden Knopf (keine Räume, keine Stromkreise, kein Verteiler …)
-- [ ] Tipp-Erklärungen beim ersten Mal (erstes Bündel, erster ⊕-Punkt, erster Hinweis) mit „Mehr dazu“
-- [ ] Wissensdatenbank mit allen bisherigen Themen: Bedienung, Fachwissen (Zonen, Leitungen, Schaltungen, Abzweigdosen, RCD/FI-LS, Leerrohr/Füllgrad, Ausstattung), „So rechnet der Planer“, Probleme und Fragen
+## 0.8.9 – Start, Projekte und Einführung (erledigt; Konzept: `KONZEPT-START-HILFE.md`)
+- [x] Startseite „Projekte“ (`UI.home`, `#home`, `renderHome`): beim ersten Start ohne gespeichertes Projekt (`BLANK`) und über den Projektnamen oben links; Projektkarten mit Name, Adresse, Projektart, Etagen, zuletzt geändert, Speicherort; ⋯ mit Öffnen · Duplizieren · Als Vorlage speichern · Sicherung speichern · Archivieren · Löschen; Suche und Sortierung ab mehr als 5 Projekten; Kopfzeile dort nur Name, Sync, ☰ (eigenes kurzes Menü)
+- [x] Erster Start ohne Projekte: „Beispiel ansehen“ · „Eigenes Projekt anlegen“ · „Sicherung öffnen“, ein Satz zur App, Hinweis „ersetzt keine Elektrofachkraft“
+- [x] Neues Projekt auf einer Seite: Name, Adresse, Projektart (`S.project.kind` neu/san/erw; Neubau zeigt nur Soll, Sanierung startet im Ist), Etagen KG/EG/OG/DG mit Raumhöhe und Decke (Höhenlage wird gerechnet), Hauptverteiler-Etage, Verdrahtung, Vorlage; Projektart später unter ☰ → Projekt und Plankopf änderbar
+- [x] „Meine Standards“ (`elektroplaner.standards`): Einstellungen eines Projekts als Vorlage (Höhen, Wandtypen, Verdrahtung, Rechenvorgaben, Leitungen, Schutzorgane), beim Anlegen wählbar, auf der Startseite löschbar
+- [x] Beispielprojekt in der App: `beispiele/testwohnung-0.8.8.json` eingebettet (`#exampleData`), öffnet als eigenes Projekt
+- [x] Hilfe und Wissen: ☰ → „Hilfe und Wissen“, im Seitenfeld (auf schmalen Bildschirmen größer), auf der Startseite gleich daneben; Suche über Titel und Text, Querverweise, Schaltbilder aus `schSvg` (Aus, Serie, Wechsel, Kreuz, Doppel-Wechsel, Taster); Artikel in `hilfe/*.md` mit `hilfe/index.json`, vom Service Worker vorgehalten, im Test-Artifact eingebettet (`#hilfeData`); „Warum?“ an Hinweisen (`probHelp`), „?“ an Überschriften (Schaltbild, Dosenbelegung, Installationszonen, Leistung, Verbraucher)
+- [x] Erste-Schritte-Liste (`S.intro`) im Seitenfeld neuer Projekte, hakt sich selbst ab, „Zeig mir wie“ wechselt an die Stelle und hebt sie hervor (`coach`, Stelle wird erst beim Antippen gesucht); ausblendbar, ☰ → Erste Schritte holt sie zurück
+- [x] Leere Zustände: Räume, Elektro ohne Räume, Verteiler („Hauptverteiler setzen“), Stromkreise („Stromkreise für alle Räume vorschlagen“), Material
+- [x] Tipp-Erklärungen beim ersten Mal (erstes Bündel, erster ⊕-Punkt, erster Hinweis) mit „Mehr dazu“, je Gerät einmal (`elektroplaner.tips`)
+- [x] Wissensdatenbank mit 33 Artikeln: Bedienung (12), Fachwissen (13), So rechnet der Planer (5), Probleme und Fragen (3)
+- Pflege: neue Artikel in `hilfe/index.json` und in `SHELL` von `sw.js` eintragen; das Artifact bettet alle Artikel beim Bauen ein
 
 ## 0.9 – Verlegung und eigene Trassen (Konzept: `KONZEPT-VERLEGUNG.md`)
 Grundlage für alles Weitere: Jede Leitung ist eine Folge von Abschnitten mit Ebene (Wand · Decke · Fußboden · Trasse) und Verlegeart (Schlitz · Leerrohr · Hohlraum · einbetoniert · Aufputz · Kanal). In Zwischenschritten 0.9.1 ff.
@@ -233,7 +234,7 @@ Grundlage für alles Weitere: Jede Leitung ist eine Folge von Abschnitten mit Eb
 - [ ] Baustelle: Fortschritt, Fotos, Prüfprotokoll (0.11)
 - [ ] Ausgaben: Pläne, Listen, Material in Chrome, Samsung Internet und Firefox fehlerfrei (Firefox-Druck in 0.8.8)
 - [ ] Zuverlässigkeit: Datenformat stabil mit getesteter Migration aller alten Versionen, Sicherung/Sync erprobt
-- [ ] Start und Hilfe: Startseite, Vorlagen, Einführung und Wissensdatenbank (0.8.9), abgerundet für alle Funktionen (0.13)
+- [ ] Start und Hilfe: Startseite, Vorlagen, Einführung und Wissensdatenbank (seit 0.8.9), abgerundet für alle Funktionen (0.13)
 
 ## 1.x – Module (Idee, weit fortgeschritten)
 

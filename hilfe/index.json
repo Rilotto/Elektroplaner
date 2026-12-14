@@ -1,0 +1,158 @@
+[
+ {
+  "id": "bedienung",
+  "t": "Bedienung",
+  "a": [
+   {
+    "id": "arbeitsschritte",
+    "t": "Die vier Arbeitsschritte"
+   },
+   {
+    "id": "gesten-und-werkzeuge",
+    "t": "Gesten und Werkzeuge"
+   },
+   {
+    "id": "projekte-und-vorlagen",
+    "t": "Projekte, Vorlagen und Beispiel"
+   },
+   {
+    "id": "ist-soll-umbau",
+    "t": "Ist, Soll und Umbau"
+   },
+   {
+    "id": "waende-und-raeume",
+    "t": "Wände und Räume"
+   },
+   {
+    "id": "feste-masse",
+    "t": "Feste Maße und Schlösser"
+   },
+   {
+    "id": "elemente-setzen",
+    "t": "Elemente setzen und verbinden"
+   },
+   {
+    "id": "stromkreise-und-verteiler",
+    "t": "Stromkreise und Verteiler"
+   },
+   {
+    "id": "ausgabe",
+    "t": "Pläne und Listen ausgeben"
+   },
+   {
+    "id": "notizen",
+    "t": "Notizen"
+   },
+   {
+    "id": "hinweise",
+    "t": "Hinweise"
+   },
+   {
+    "id": "sicherung-und-sync",
+    "t": "Sicherung und GitHub-Sync"
+   }
+  ]
+ },
+ {
+  "id": "fach",
+  "t": "Fachwissen",
+  "a": [
+   {
+    "id": "installationszonen",
+    "t": "Installationszonen (DIN 18015-3)"
+   },
+   {
+    "id": "leitungen-und-querschnitte",
+    "t": "Leitungen und Querschnitte"
+   },
+   {
+    "id": "schaltung-aus",
+    "t": "Ausschaltung"
+   },
+   {
+    "id": "schaltung-serie",
+    "t": "Serienschaltung"
+   },
+   {
+    "id": "schaltung-wechsel",
+    "t": "Wechselschaltung"
+   },
+   {
+    "id": "schaltung-kreuz",
+    "t": "Kreuzschaltung"
+   },
+   {
+    "id": "schaltung-doppelwechsel",
+    "t": "Doppel-Wechselschaltung"
+   },
+   {
+    "id": "schaltung-taster",
+    "t": "Taster mit Stromstoßschalter"
+   },
+   {
+    "id": "abzweigdosen",
+    "t": "Abzweigdosen"
+   },
+   {
+    "id": "rcd-und-fi-ls",
+    "t": "FI (RCD) und FI-LS"
+   },
+   {
+    "id": "leerrohre-und-fuellgrad",
+    "t": "Leerrohre und Füllgrad"
+   },
+   {
+    "id": "ausstattungswerte",
+    "t": "Ausstattungswerte"
+   },
+   {
+    "id": "klingel-und-netzwerk",
+    "t": "Klingel und Netzwerk"
+   }
+  ]
+ },
+ {
+  "id": "rechnen",
+  "t": "So rechnet der Planer",
+  "a": [
+   {
+    "id": "leitungslaenge",
+    "t": "Leitungslänge"
+   },
+   {
+    "id": "buendel-und-schlitze",
+    "t": "Bündel und Schlitze"
+   },
+   {
+    "id": "dosenbelegung",
+    "t": "Dosenbelegung"
+   },
+   {
+    "id": "leistung-je-stromkreis",
+    "t": "Leistung je Stromkreis"
+   },
+   {
+    "id": "verteiler-und-te",
+    "t": "Verteiler und Teilungseinheiten"
+   }
+  ]
+ },
+ {
+  "id": "fragen",
+  "t": "Probleme und Fragen",
+  "a": [
+   {
+    "id": "firefox-und-browser",
+    "t": "Browser-Eigenheiten"
+   },
+   {
+    "id": "neues-geraet",
+    "t": "Daten auf ein neues Gerät bringen"
+   },
+   {
+    "id": "testversion",
+    "t": "Testversion und Teilen mit Freunden"
+   }
+  ]
+ }
+]
