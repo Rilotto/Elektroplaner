@@ -103,10 +103,10 @@ Die geführte Tour aus der alten To-Do entfällt dadurch bzw. wird zu „Zeig mi
 | Version | Inhalt | Warum hier |
 | --- | --- | --- |
 | 0.8.8 | Suchleiste im Katalog bleibt oben und hat ✕ | klein, Bedienung |
-| 0.8.9 | Startseite, neues Projekt mit Voreinstellungen (was es heute schon gibt), Meine Standards, Beispiel in der App, Hilfe-Gerüst mit ersten Artikeln (Bedienung, Schaltungen) | Mehrere Projekte sind schon Alltag (Haus, Grundriss 1, Holzbau). Je früher Vorlagen da sind, desto weniger Einstellen pro Projekt. Das Hilfe-Gerüst muss stehen, bevor die großen Themen kommen, damit sie gleich ihre Artikel bekommen. |
+| 0.8.9 | Startseite, neues Projekt mit Voreinstellungen, Meine Standards, Beispiel in der App, Wissensdatenbank mit Artikeln zu allem bis 0.8.8, Erste-Schritte-Liste mit „Zeig mir wie“, leere Zustände, Tipp-Erklärungen (Einführung auf Wunsch vorgezogen) | Mehrere Projekte sind schon Alltag (Haus, Grundriss 1, Holzbau). Je früher Vorlagen da sind, desto weniger Einstellen pro Projekt. Das Hilfe-Gerüst muss stehen, bevor die großen Themen kommen, damit sie gleich ihre Artikel bekommen. |
 | 0.9 / 0.10 | Assistent bekommt Bauweise und Leerrohr-Standard, Artikel zu Verlegung, Leerrohr, Fußboden | wächst mit den Funktionen |
 | 0.11 / 0.12 | Projektkarten mit Status und Fortschritt, Assistent mit Ausstattungswert | wächst mit |
-| 0.13 | Erste-Schritte-Liste, „Zeig mir wie“, leere Zustände, Tipp-Erklärungen, Hilfe vollständig | Die Einführung kommt erst, wenn die Oberfläche bis 1.0 steht, sonst muss sie jedes Release neu gebaut werden. |
+| 0.13 | Einführung und Hilfe auf alle Funktionen bis 0.12 abrunden, Test mit einem neuen Nutzer | Damit das Vorziehen trägt, ergänzt jedes Release seine Schritte, Tipps und Artikel selbst (Arbeitsregel 5). „Zeig mir wie“ sucht die Stellen zur Laufzeit und übersteht so Umbauten. |
 | 1.0 | | siehe Meilenstein in `TODO.md` |
 
 ## Einordnung ins Designkonzept

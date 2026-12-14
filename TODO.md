@@ -5,7 +5,8 @@
 2. **Folgt dem Designkonzept** (Projektdoku „Elektroplaner-Designkonzept“): Plan als Arbeitsfläche; Arbeitsschritte ① Grundriss ② Elektro ③ Verteiler ④ Ausgabe; Plan-Werkzeuge schweben am Plan (Stand/Varianten/Ebenen oben links, Etagen rechts oben, Werkzeuge unten links); Element-Daten im Seitenfeld; Akzentblau nur für Bedienbares und Ausgewähltes; Statusfarben nur mit Bedeutung; Ziele ≥ 44 px; kurze Texte in Du-Form. Neue Funktionen bekommen ihren Platz in dieser Struktur (z. B. neue Ebenen ins Menü „Ebenen“, neue Ausgaben in ④ Ausgabe), keine neuen Knöpfe in der Kopfzeile.
 3. **Weicht ein Wunsch vom Konzept ab**, wird das vorher kurz angesprochen und bei Zustimmung im Designkonzept nachgetragen.
 4. **Zu jedem Update:** Versionsnummer + Änderungsliste (CHANGELOG in der App), Service-Worker-Cache hochzählen, bestehende Daten weiter lesbar (Migration in `upgrade`), Test mit der Testwohnung im Quer- und Hochformat, danach Projektdoku „Stand“ und diese Liste aktualisieren.
-5. **Hilfe pflegen (ab 0.8.9):** Jedes Release schreibt oder aktualisiert die Artikel der Wissensdatenbank (`hilfe/`) zu seinen Änderungen; die Änderungsliste verlinkt darauf.
+5. **Hilfe und Einführung pflegen (ab 0.8.9):** Jedes Release schreibt oder aktualisiert die Artikel der Wissensdatenbank (`hilfe/`) zu seinen Änderungen, ergänzt Erste-Schritte-Liste und Tipp-Erklärungen für neue Funktionen und prüft, dass „Zeig mir wie“ alle Stellen noch findet; die Änderungsliste verlinkt auf die Artikel.
+6. **Veröffentlichung (Entscheidung 14.12.2026):** 0.8.8 und 0.8.9 direkt auf `main`. 0.9 bis 0.13 entstehen als Zwischenversionen im Branch `vorschau` (Artifact „Elektroplaner Vorschau“ zum Ausprobieren) und gehen gesammelt als ein großes Update nach `main`.
 
 ## Einrichtung
 - [ ] GitHub Pages einschalten (Settings → Pages → main / root)
@@ -20,9 +21,9 @@
 - [x] „Schaltet“-Liste nach Räumen gegliedert
 
 ## Eigene Linie: Teilen mit Freunden
-- [ ] → umgeplant in 0.13 (Erste-Schritte-Liste statt Tour). Ursprünglich: Tutorial / Einführung für neue Nutzer: geführte Tour beim ersten Start (überspringbar, jederzeit im Menü „Einführung“ wieder startbar), kurze Schritte mit Hervorhebung: Projekt anlegen → Raum zeichnen/andocken → Tür/Fenster → Elektro: Element setzen → Schalter mit Leuchte verbinden → Stromkreis anlegen → Verteiler → Material/Pläne ausgeben
+- [ ] → in 0.8.9 (Erste-Schritte-Liste statt Tour). Ursprünglich: Tutorial / Einführung für neue Nutzer: geführte Tour beim ersten Start (überspringbar, jederzeit im Menü „Einführung“ wieder startbar), kurze Schritte mit Hervorhebung: Projekt anlegen → Raum zeichnen/andocken → Tür/Fenster → Elektro: Element setzen → Schalter mit Leuchte verbinden → Stromkreis anlegen → Verteiler → Material/Pläne ausgeben
 - [ ] → in 0.8.9. Beispielprojekt direkt in der App ladbar (Projekte → „Beispiel öffnen“), damit Freunde ohne Datei loslegen können; Grundlage: die Mini-Testwohnungen aus `beispiele/` bzw. die Testwohnung 4 Zimmer (Idee vom Nutzer bestätigt)
-- [ ] → Hilfe-Gerüst in 0.8.9, vollständig in 0.13. Kurze Hilfe-Seite (Was ist was, Gesten, Symbole) und Hinweis, dass die App keine Elektrofachkraft ersetzt
+- [ ] → in 0.8.9, abgerundet in 0.13. Kurze Hilfe-Seite (Was ist was, Gesten, Symbole) und Hinweis, dass die App keine Elektrofachkraft ersetzt
 - [ ] Teilen: Link auf GitHub Pages, Daten bleiben lokal auf dem Gerät des Freundes; Sicherung als Datei zum Weitergeben
 
 ## Bedienung und Design
@@ -127,13 +128,17 @@
 - [ ] Später: Notizen in ④ Ausgabe (Liste, optional Nadeln im Plan)
 - [ ] Später: Foto an Notiz (mit den Fotos aus 0.9), Notiz an ein Element hängen
 
-## 0.8.9 – Start und Projekte (Konzept: `KONZEPT-START-HILFE.md`)
+## 0.8.9 – Start, Projekte und Einführung (Konzept: `KONZEPT-START-HILFE.md`; Einführung auf Wunsch vom 14.12.2026 aus 0.13 vorgezogen)
 - [ ] Startseite „Projekte“: beim ersten Start, wenn kein Projekt offen ist, und über Projektname ▾ → „Alle Projekte“; Projektkarten (Name, Adresse, Projektart, Etagen, zuletzt geändert, Sync-Status), Aktionen Öffnen · Duplizieren · Als Vorlage speichern · Sicherung speichern · Archivieren · Löschen; Suche/Sortierung ab 5 Projekten
 - [ ] Erster Start ohne Projekte: „Beispiel ansehen“ · „Eigenes Projekt anlegen“ · „Sicherung öffnen“, ein Satz zur App, Hinweis „ersetzt keine Elektrofachkraft“
 - [ ] Neues Projekt mit Voreinstellungen (eine Seite, alles mit Vorgaben): Name/Adresse, Projektart (Neubau = nur Soll; Sanierung startet in der Ist-Aufnahme; Erweiterung), Etagen KG/EG/OG/DG mit Raumhöhe/Deckenstärke und Hauptverteiler-Etage, Verdrahtung, Standardhöhen; Felder für Bauweise (0.9) und Ausstattung (0.12) wachsen später dazu
 - [ ] „Meine Standards“: Voreinstellungen als Vorlage speichern (Höhen, Wandtypen, Verdrahtung, Rechenvorgaben; keine Wände/Elemente), beim Anlegen wählbar
 - [ ] Beispielprojekt direkt in der App (aus `beispiele/`), öffnet als eigenes Projekt
 - [ ] Hilfe-Gerüst: ☰ → „Hilfe und Wissen“ mit Suche und Querverweisen, Artikel als Markdown in `hilfe/` (offline über den Service Worker, im Test-Artifact eingebettet); erste Artikel: Bedienung (Gesten, Werkzeuge, Arbeitsschritte, Ist/Soll/Umbau, feste Maße, Notizen, Sicherung/Sync) und Schaltungen mit Schaltbild (Aus, Serie, Wechsel, Doppel-Wechsel, Kreuz, Taster); „Warum?“ an Hinweisen, wo ein Artikel existiert
+- [ ] Erste-Schritte-Liste im Seitenfeld eines neuen Projekts, hakt sich selbst ab; je Punkt „Zeig mir wie“ (hebt Werkzeug/Reiter/Knopf hervor, ein Satz); ausblendbar, im Menü wieder erreichbar
+- [ ] Leere Zustände mit einem Satz und dem passenden Knopf (keine Räume, keine Stromkreise, kein Verteiler …)
+- [ ] Tipp-Erklärungen beim ersten Mal (erstes Bündel, erster ⊕-Punkt, erster Hinweis) mit „Mehr dazu“
+- [ ] Wissensdatenbank mit allen bisherigen Themen: Bedienung, Fachwissen (Zonen, Leitungen, Schaltungen, Abzweigdosen, RCD/FI-LS, Leerrohr/Füllgrad, Ausstattung), „So rechnet der Planer“, Probleme und Fragen
 
 ## 0.9 – Verlegung und eigene Trassen (Konzept: `KONZEPT-VERLEGUNG.md`)
 Grundlage für alles Weitere: Jede Leitung ist eine Folge von Abschnitten mit Ebene (Wand · Decke · Fußboden · Trasse) und Verlegeart (Schlitz · Leerrohr · Hohlraum · einbetoniert · Aufputz · Kanal). In Zwischenschritten 0.9.1 ff.
@@ -190,12 +195,8 @@ Grundlage für alles Weitere: Jede Leitung ist eine Folge von Abschnitten mit Eb
 - [ ] Kostenschätzung: Preise in der Materialliste, Summe je Raum, Etage, Projekt; Preise projektübergreifend merken
 - [ ] Raumvorlagen: „Schlafzimmer Standard“, „Küche“, „Bad“ …, eigene Vorlagen aus einem fertigen Raum speichern
 
-## 0.13 – Einführung (vor 1.0, Konzept: `KONZEPT-START-HILFE.md`)
-- [ ] Erste-Schritte-Liste im Seitenfeld eines neuen Projekts, hakt sich selbst ab; je Punkt „Zeig mir wie“ (hebt Werkzeug/Reiter/Knopf hervor, ein Satz); ausblendbar, im Menü wieder erreichbar
-- [ ] Leere Zustände mit einem Satz und dem passenden Knopf (keine Räume, keine Stromkreise, kein Verteiler …)
-- [ ] Tipp-Erklärungen beim ersten Mal (erstes Bündel, erster ⊕-Punkt, erster Hinweis) mit „Mehr dazu“
-- [ ] Wissensdatenbank vollständig: Bedienung, Fachwissen (Zonen, Leitungen, Schaltungen, Abzweigdosen, RCD/FI-LS, Leerrohr/Füllgrad, Ausstattung), „So rechnet der Planer“, Probleme und Fragen
-- [ ] Ersetzt die geführte Tour aus „Teilen mit Freunden“
+## 0.13 – Einführung abrunden (vor 1.0)
+- [ ] Erste-Schritte-Liste, „Zeig mir wie“, Tipp-Erklärungen und Wissensdatenbank auf den Stand aller Versionen bis 0.12 bringen, mit einem neuen Nutzer durchtesten (Freund ohne Vorwissen)
 
 ## Version 0.7.0 (erledigt)
 - [x] Katalog in Elektro als Klappmenü nach Kategorien
@@ -229,7 +230,7 @@ Grundlage für alles Weitere: Jede Leitung ist eine Folge von Abschnitten mit Eb
 - [ ] Baustelle: Fortschritt, Fotos, Prüfprotokoll (0.11)
 - [ ] Ausgaben: Pläne, Listen, Material in Chrome, Samsung Internet und Firefox fehlerfrei (Firefox-Druck in 0.8.8)
 - [ ] Zuverlässigkeit: Datenformat stabil mit getesteter Migration aller alten Versionen, Sicherung/Sync erprobt
-- [ ] Start und Hilfe: Startseite mit Projekten und Vorlagen (0.8.9), Einführung und vollständige Wissensdatenbank (0.13)
+- [ ] Start und Hilfe: Startseite, Vorlagen, Einführung und Wissensdatenbank (0.8.9), abgerundet für alle Funktionen (0.13)
 
 ## 1.x – Module (Idee, weit fortgeschritten)
 
