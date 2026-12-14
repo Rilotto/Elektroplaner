@@ -93,12 +93,12 @@
 - [x] Ecke auf Ecke ziehen (Verknüpfen im Nachhinein): Wände, die dadurch nur leicht schief werden (unter ca. 3°), werden automatisch begradigt – die angrenzenden Ecken rücken mit, statt eine schiefe Wand zu lassen (Bild des Nutzers: 5 cm Versatz → schiefe Außenwand)
 - [x] Zusätzlich Knopf „Raum begradigen“ im Raum-Seitenfeld
 
-## 0.8.8 – Wünsche vom Aufmaß
+## 0.8.8 – Schaltungen, Schutz, Leistung (nächstes Release)
 - [ ] Mehrfachkombination: alle Teile bekommen eine gemeinsame Montagehöhe, gemessen vom obersten Punkt der Kombination; oben sitzt immer der Schalter (Nutzerwunsch 25.10.2026)
 - [ ] Serien-Wechselschalter (Doppelwechselschalter) als Schaltertyp: zwei Lampen einzeln von zwei Stellen; Wippe 1/2 wie beim Serienschalter, Schaltbild mit vier Korrespondierenden, Leitung NYM-J 5×1,5 zwischen den Schaltstellen, eigene Materialzeile; Prüfung „zwei Schaltstellen“ erkennt ihn als gültig (Anlass: zwei Serienschalter an denselben Lampen ergaben eine falsche Schaltung, 12.12.2026)
 - [ ] FI-LS (Kombigerät FI + LS in einem, RCBO) im Verteiler: eigenes Gerät mit 2 TE, Charakteristik + Nennstrom (z. B. B16), 30 mA, Typ A/F; im Stromkreis als Schutz wählbar, ersetzt dann LS + FI-Zuordnung; ein Gerät in Stromkreisliste, Materialliste und TE-Zählung; Hinweis, wenn ein FI-LS mehr als einen Stromkreis versorgt
-- [ ] Verbraucher und Nennleistung: an Elementen (Steckdose, Geräteanschluss, Leuchte …) Verbraucher eintragen (Name, Nennleistung in W, optional Gleichzeitigkeit), Summe je Stromkreis mit Vergleich zur Absicherung (z. B. B16 ≈ 3,7 kW bei 230 V) und Hinweis bei Überschreitung, Summe je Verteiler; Anzeige in der Stromkreisliste; Grundlage für den Spannungsfall in 0.10
-- [ ] Zuleitungen über die Decke: auch für Steckdosen-Stromkreise (bisher nur Schaltungen „über die Decke direkt“, `sw.ceil`) wählbar, je Stromkreis und je Abschnitt (Element → Element); Verlauf Dose senkrecht hoch in die Deckenzone bzw. Decke, quer über die Decke, wieder runter; Länge rechnet Auf- und Abstiege mit Raumhöhe; im Plan gestrichelt als Deckenführung; Schlitzliste nur für die senkrechten Stücke (Wunsch 12.12.2026)
+- [ ] Verbraucher und Nennleistung: an Elementen (Steckdose, Geräteanschluss, Leuchte …) Verbraucher eintragen (Name, Nennleistung in W, optional Gleichzeitigkeit), Summe je Stromkreis mit Vergleich zur Absicherung (z. B. B16 ≈ 3,7 kW bei 230 V) und Hinweis bei Überschreitung, Summe je Verteiler; Anzeige in der Stromkreisliste; Grundlage für den Spannungsfall in 0.12
+- [ ] Firefox: Drucken zeigt nur Weiß (afterprint kommt in Firefox schon beim Aufbau der Vorschau, Bild-URL wird zu früh freigegeben) → Bild als data:-URL einbetten, erst nach dem Druckdialog aufräumen; „Speichern geht nur halb“ nach Rückmeldung des Nutzers prüfen
 
 ## 0.8.7 – Fenster und Türen innen bemessen (erledigt)
 - [x] Abstände von der inneren Raumecke (ganze Raumseite) statt von der Wandachse, beschriftet links/rechts bzw. oben/unten; bei Innenwänden wählbar, in welchem Raum gemessen
@@ -125,7 +125,29 @@
 - [ ] Später: Notizen in ④ Ausgabe (Liste, optional Nadeln im Plan)
 - [ ] Später: Foto an Notiz (mit den Fotos aus 0.9), Notiz an ein Element hängen
 
-## 0.9 – Umsetzung auf der Baustelle
+## 0.9 – Verlegung und eigene Trassen (Konzept: `KONZEPT-VERLEGUNG.md`)
+Grundlage für alles Weitere: Jede Leitung ist eine Folge von Abschnitten mit Ebene (Wand · Decke · Fußboden · Trasse) und Verlegeart (Schlitz · Leerrohr · Hohlraum · einbetoniert · Aufputz · Kanal). In Zwischenschritten 0.9.1 ff.
+- [ ] 0.9.1 Bauweise je Etage (① → Etage): Massivbau / Holzständer / Trockenbau / Altbau Aufputz / gemischt; Fußbodenaufbau (Estrich auf Beton mit Ausgleichsschicht und Estrichdicke, Holzbalken, Doppelboden), Deckenaufbau (Beton, Holzbalken, abgehängt, offener Dachstuhl); Standardweg für Steckdosen und Licht; Migration: alte Etagen = Massivbau, rechnen wie bisher
+- [ ] 0.9.1 Abschnitte mit Ebene und Verlegeart im Wegenetz (`netOf` mit Ebenen Wand/Decke/Fußboden, Übergänge als senkrechte Kanten); Längen mit Dosenhöhe, Estrichhöhe, Raumhöhe; Schlitzliste nur aus Abschnitten „Schlitz“; Material je Verlegeart; `sw.ceil` wird zu Ebene Decke
+- [ ] 0.9.2 Zuleitungen über Decke oder Fußboden, auch für Steckdosen-Stromkreise, je Stromkreis und je Abschnitt (Wunsch 12.12.2026, aus 0.8.8 hierher)
+- [ ] 0.9.2 Eigener Verlauf für alle Leitungen: Zuleitungen (Verteiler → Element, Element → Element) und LAN wie heute die Schaltungslinien (Knickpunkte), Verlegeart je Abschnitt im Seitenfeld; Hinweis „Datenleitung zu nah an Starkstrom“ (Antwort auf Frage 3)
+- [ ] 0.9.2 Übergänge: Estrichkante, bis in die Dose, Deckendurchgang (auch in die Nachbaretage), offen; in der Wandansicht sichtbar
+- [ ] 0.9.3 Trasse zeichnen (Werkzeug in ②, optional): frei gezeichneter Weg mit Ebene, Verlegeart, Höhe Anfang/Ende (schräge Trasse rechnet echte Länge), Name; Wegwahl je Projekt: automatisch · eigene Trassen bevorzugt · nur eigene Trassen
+- [ ] 0.9.3 Bauteile im Grundriss: Balken, Strebe, Stütze, Sparren mit Querschnitt und Höhe Anfang/Ende; Trasse entlang Bauteil; Elemente (Steckdose, Schalter) am Bauteil montieren statt an der Wand, Material Aufputz-/Aufbaudose (Anlass: Holzbau mit Dachstreben, 14.12.2026)
+- [ ] 0.9.3 Darstellung und Ebenen: Linienart je Ebene/Verlegeart (Decke gestrichelt, Fußboden Strich-Punkt, Rohr Doppellinie mit Größe, Aufputz mit Querstrichen), Ein-/Ausblenden je Ebene im Menü „Ebenen“
+
+## 0.10 – Leerrohre, Fußboden, Bodentank (Konzept: `KONZEPT-VERLEGUNG.md`)
+- [ ] Leerrohr als Abschnitt mit Inhalt: Größe M16–M50, Art (flexibel, starr, betongeeignet), Belegung aus den Leitungswegen, Füllgrad (Vorgabe ⅓, einstellbar) mit Hinweis und Vorschlag der nächsten Größe; Enden mit Übergang (bis in die Dose / Estrichkante / Bodentank / Deckendose / offen)
+- [ ] Leerrohr-Standard je Etage (aus · nur Fußboden · überall, Standardgröße); Holzbau: Rohr bis in die Hohlwanddose; Massivbau: Rohr im Fußboden bis Estrichkante, danach Schlitz
+- [ ] Reserve-Rohre ohne Leitung, mit Zugdraht und Beschriftung (z. B. „Reserve LAN Wohnen“); Leerdose mit Leerrohr aus 0.7.3 wird zu Dose + Reserve-Rohr
+- [ ] Hinweis bei vielen Bögen ohne Zugstelle (Grenzwert einstellbar)
+- [ ] Fußboden: Abschnitte frei im Raum auf der Rohdecke (rechtwinklig oder direkt, Knickpunkte); Hinweis, wenn Rohr dicker als die Ausgleichsschicht (Kreuzungen doppelt)
+- [ ] Bodentank im Katalog (Gruppe „Fußboden“): Tankhöhe, Einsätze (Schuko, Daten), Deckel; Anschluss über Leerrohr oder Estrichkanal; Hinweis, wenn Tankhöhe nicht zum Fußbodenaufbau passt; Unterflurkanal zwischen Tanks
+- [ ] Material: Rohr je Größe/Art in Metern, Zugdraht, Muffen, Befestigung, Bodentanks mit Einsätzen, Kanäle
+- [ ] Ausgabe: Rohrliste (Weg, Größe, Inhalt, Reserve) und Verlegeplan Fußboden (nur Boden, mit Maßen von den Wänden) für Rohinstallation und Dokumentation vor dem Estrich
+- [ ] Leerrohr-Thema aus der Frage vom 8.12.2026 damit abgedeckt; Baufortschritt „Rohr verlegt“ und Foto vor dem Estrich folgen in 0.11
+
+## 0.11 – Umsetzung auf der Baustelle
 - [ ] Projektstatus: Planung → Umsetzung → Abgeschlossen, jederzeit vor- und zurückschaltbar (Projektmenü und Kopfzeile)
   - Planung: alles bearbeitbar wie bisher
   - Umsetzung: Baufortschritt steht im Vordergrund; zurück in die Planung jederzeit möglich, Fortschritt bleibt erhalten
@@ -134,7 +156,6 @@
 - [ ] Baufortschritt pro Element und Stromkreis: „Schlitz gestemmt“, „Dose gesetzt“, „Leitung gezogen“, „angeschlossen“, „geprüft“; Fortschritt je Raum, Etage, Projekt; Plan färbt nach Stand; Liste „Was fehlt noch“
 - [ ] Fotos pro Wand (vor dem Verputzen), Ablage in IndexedDB statt localStorage, optional mit GitHub-Sync; in Wandansicht und Baufortschritt erreichbar
 - [ ] Prüfprotokoll pro Stromkreis: Isolationswiderstand, Schleifenimpedanz / Kurzschlussstrom, FI-Auslösezeit und -strom, Datum, Prüfer; PDF; Stromkreis gilt erst mit Messwerten als „geprüft“
-- [ ] Eigenen Leitungsverlauf auch für Zuleitungen (Verteiler → erstes Element, Element → Element) und LAN-Kabel (Datenverteiler → Netzwerkdose): Linie antippen, Knickpunkte ziehen wie bei Schaltungslinien; Längen, Bündel und Schlitzliste rechnen mit; dann auch Hinweis „Datenleitung zu nah an Starkstrom“ (Antwort des Nutzers auf Frage 3)
 - [ ] Grundriss importieren (Wunsch: Grundriss vom Architekten/Vermieter nachträglich übernehmen), in Stufen:
   - Stufe 1 – Unterlage: Bild (JPG/PNG, Foto vom Plan) oder PDF als Unterlage je Etage laden (Grundriss → Etage → „Grundriss-Unterlage“); Maßstab über zwei angetippte Punkte und ein bekanntes Maß setzen (z. B. Außenwand 10,24 m); drehen, verschieben, Deckkraft; danach Wände mit der vorhandenen Zeichenhilfe nachzeichnen (Einrasten an Linien der Unterlage später); Ablage in IndexedDB wie die Fotos, Sync optional
   - Stufe 2 – CAD-Import: DXF-Datei (vom Architekten) einlesen, Linien/Polylinien eines gewählten Layers als Wände übernehmen (Wanddicke aus parallelen Linien erkennen), Türen/Fenster aus Blöcken soweit möglich
@@ -151,7 +172,7 @@
   - Bestehende Etage: Unterlage über den gezeichneten Grundriss legen, um Abweichungen zu sehen; Import ersetzt nie ungefragt vorhandene Wände
 
 
-## 0.10 – Planung prüfen und beschleunigen
+## 0.12 – Planung prüfen und beschleunigen
 - [ ] Ausstattungs-Check pro Raum nach DIN 18015-2 / RAL-RG 678 (Ausstattungswert 1–3): Mindestanzahl Steckdosen, Lichtauslässe, Netzwerk je Raumart und Größe; Raumart pro Raum; Fehlendes als ignorierbarer Hinweis
 - [ ] Bad-Schutzbereiche 0/1/2 um Wanne und Dusche (Wanne/Dusche als Element), Hinweis bei Dosen oder Schaltern im Bereich
 - [ ] Spannungsfall und Querschnitt pro Stromkreis aus den Leitungslängen; Warnung mit Vorschlag
@@ -180,6 +201,18 @@
 - [x] 5. Netzwerk, Klingel, Außen, Eltako, erste Fassung
 - [x] 6. Pläne und Ausgaben, erste Fassung
 - [ ] 7. Automatische Verdrahtung (vorerst nicht geplant)
+
+## 1.0 – Meilenstein (Vorschlag vom 14.12.2026, wartet auf Okay)
+1.0 heißt: Ein Haus lässt sich von der Ist-Aufnahme bis zur Abnahme vollständig im Planer planen, bauen und dokumentieren, ohne Notlösungen außerhalb der App, und Freunde kommen ohne Erklärung zurecht. Module (Zigbee, KNX, Beschattung …) sind Erweiterungen und kommen danach als 1.x.
+- [ ] Grundriss: zeichnen, innen bemessen, feste Maße (erledigt), Import als Unterlage (Bild/PDF, 0.11)
+- [ ] Elektro: alle üblichen Schaltungen inkl. Serien-Wechsel, Verbraucher mit Leistung (0.8.8)
+- [ ] Verlegung: Ebenen, Verlegearten, Leerrohre, Fußboden, eigene Trassen (0.9, 0.10)
+- [ ] Verteiler: alle üblichen Geräte inkl. FI-LS, TE-Belegung (0.8.8)
+- [ ] Prüfen: Absicherung gegen Leistung, Spannungsfall, Ausstattung nach DIN 18015-2 (0.12)
+- [ ] Baustelle: Fortschritt, Fotos, Prüfprotokoll (0.11)
+- [ ] Ausgaben: Pläne, Listen, Material in Chrome, Samsung Internet und Firefox fehlerfrei (Firefox-Druck in 0.8.8)
+- [ ] Zuverlässigkeit: Datenformat stabil mit getesteter Migration aller alten Versionen, Sicherung/Sync erprobt
+- [ ] Für Freunde: Einführung, Beispielprojekt in der App, Hilfe-Seite (Linie „Teilen mit Freunden“)
 
 ## 1.x – Module (Idee, weit fortgeschritten)
 
