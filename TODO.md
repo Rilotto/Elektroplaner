@@ -95,13 +95,16 @@
 - [x] Ecke auf Ecke ziehen (Verknüpfen im Nachhinein): Wände, die dadurch nur leicht schief werden (unter ca. 3°), werden automatisch begradigt – die angrenzenden Ecken rücken mit, statt eine schiefe Wand zu lassen (Bild des Nutzers: 5 cm Versatz → schiefe Außenwand)
 - [x] Zusätzlich Knopf „Raum begradigen“ im Raum-Seitenfeld
 
-## 0.8.8 – Schaltungen, Schutz, Leistung (nächstes Release)
-- [ ] Mehrfachkombination: alle Teile bekommen eine gemeinsame Montagehöhe, gemessen vom obersten Punkt der Kombination; oben sitzt immer der Schalter (Nutzerwunsch 25.10.2026)
-- [ ] Doppel-Wechselschalter (auch Serien-Wechselschalter genannt) als Schaltertyp, im Katalog mit beiden Namen als Suchwort: zwei Lampen einzeln von zwei Stellen; Wippe 1/2 wie beim Serienschalter, Schaltbild mit vier Korrespondierenden, Leitung NYM-J 5×1,5 zwischen den Schaltstellen, eigene Materialzeile; Prüfung „zwei Schaltstellen“ erkennt ihn als gültig (Anlass: zwei Serienschalter an denselben Lampen ergaben eine falsche Schaltung, 12.12.2026)
-- [ ] FI-LS (Kombigerät FI + LS in einem, RCBO) im Verteiler: eigenes Gerät mit 2 TE, Charakteristik + Nennstrom (z. B. B16), 30 mA, Typ A/F; im Stromkreis als Schutz wählbar, ersetzt dann LS + FI-Zuordnung; ein Gerät in Stromkreisliste, Materialliste und TE-Zählung; Hinweis, wenn ein FI-LS mehr als einen Stromkreis versorgt
-- [ ] Verbraucher und Nennleistung: an Elementen (Steckdose, Geräteanschluss, Leuchte …) Verbraucher eintragen (Name, Nennleistung in W, optional Gleichzeitigkeit), Summe je Stromkreis mit Vergleich zur Absicherung (z. B. B16 ≈ 3,7 kW bei 230 V) und Hinweis bei Überschreitung, Summe je Verteiler; Anzeige in der Stromkreisliste; Grundlage für den Spannungsfall in 0.12
-- [ ] Katalog-Suche: Suchleiste bleibt beim Runterscrollen oben stehen (sticky) und hat ein ✕ zum schnellen Löschen der Eingabe (Wunsch 14.12.2026)
-- [ ] Firefox: Drucken zeigt nur Weiß (afterprint kommt in Firefox schon beim Aufbau der Vorschau, Bild-URL wird zu früh freigegeben) → Bild als data:-URL einbetten, erst nach dem Druckdialog aufräumen; „Speichern geht nur halb“ nach Rückmeldung des Nutzers prüfen
+## 0.8.8 – Schaltungen, Schutz, Leistung (erledigt)
+- [x] Mehrfachkombination: Dosen untereinander in einer Achse, oben immer der Schalter (bzw. Taster); eine Montagehöhe für die oberste Dose (Dosenmitte), jede weitere 7,1 cm darunter (`FRAME_STEP`, `frameOrder`, `syncFrames`); Seitenfeld „Höhe oberste Dose“, Wandansicht zieht die ganze Kombination; alte Kombinationen werden beim Laden ausgerichtet (Nutzerwunsch 25.10.2026)
+- [x] Doppel-Wechselschalter (`sw_dw`, Suchwörter auch Serien-Wechselschalter, Doppelwechsel): Wippe 1/2 wie beim Serienschalter, Änderung der Wippe gilt für beide Schaltstellen; Schaltbild mit vier Korrespondierenden; Hinweis bei zwei Serienschaltern an denselben Leuchten, „Schalterarten passend setzen“ macht daraus zwei Doppel-Wechselschalter; eigene Materialzeile
+  - Leitungen: mit Abzweigdose NYM-J 5×1,5 zwischen den Schaltstellen (K1–K4 + PE), N bleibt in der Abzweigdose; ohne Abzweigdose NYM-J 7×1,5 (K1–K4, N, PE), weil N dann mit zur zweiten Schaltstelle muss; zu den Leuchten NYM-J 5×1,5
+- [x] FI-LS (`DEV.rcbo`, 2 TE, bei 3-polig 4 TE): Charakteristik, 10/30/100/300 mA, Typ A/F/B; im Stromkreis unter „FI oder FI-LS“ wählbar, „+ Neuer FI-LS für diesen Stromkreis“ legt ihn im Verteiler an; ein Gerät in Verteileransicht, Stromkreisliste, Material und TE-Zählung (kein extra LS); Hinweis bei mehr als einem Stromkreis je FI-LS; nicht mehr genutzter FI-LS wird beim Umstellen entfernt
+- [x] Verbraucher (`it.cons` = [{n, w, g}]) an Steckdosen, Geräteanschlüssen, Leuchten u. a.: Name mit Vorschlägen (Leistung wird vorbelegt), Nennleistung in W, Gleichzeitigkeit; Summe je Stromkreis gegen die Absicherung (B16 ≈ 3,7 kW bei 230 V, 3-polig mit 400 V) mit Hinweis bei Überschreitung; Summe je Verteiler (Unterverteiler eingerechnet); Spalte „Leistung“ in Stromkreisliste und CSV
+- [x] Katalog-Suche bleibt beim Scrollen oben stehen und hat ein ✕ (Wunsch 14.12.2026); Treffer-Raster bricht lange Namen um
+- [x] Firefox: Drucken zeigt nur Weiß → Bilder als data:-URL, erst beim nächsten Druck ersetzt (kein Aufräumen bei „afterprint“)
+- [ ] Offen: „Speichern geht nur halb“ in Firefox – wartet auf Rückmeldung, welche Speicherfunktion betroffen ist
+- [x] Testwohnung 4 Zimmer mit allen 0.8.8-Fällen: `beispiele/testwohnung-0.8.8.json`
 
 ## 0.8.7 – Fenster und Türen innen bemessen (erledigt)
 - [x] Abstände von der inneren Raumecke (ganze Raumseite) statt von der Wandachse, beschriftet links/rechts bzw. oben/unten; bei Innenwänden wählbar, in welchem Raum gemessen
@@ -223,7 +226,7 @@ Grundlage für alles Weitere: Jede Leitung ist eine Folge von Abschnitten mit Eb
 ## 1.0 – Meilenstein (Vorschlag vom 14.12.2026, wartet auf Okay)
 1.0 heißt: Ein Haus lässt sich von der Ist-Aufnahme bis zur Abnahme vollständig im Planer planen, bauen und dokumentieren, ohne Notlösungen außerhalb der App, und Freunde kommen ohne Erklärung zurecht. Module (Zigbee, KNX, Beschattung …) sind Erweiterungen und kommen danach als 1.x.
 - [ ] Grundriss: zeichnen, innen bemessen, feste Maße (erledigt), Import als Unterlage (Bild/PDF, 0.11)
-- [ ] Elektro: alle üblichen Schaltungen inkl. Doppel-Wechsel, Verbraucher mit Leistung (0.8.8)
+- [ ] Elektro: alle üblichen Schaltungen inkl. Doppel-Wechsel, Verbraucher mit Leistung (Doppel-Wechsel und Leistung seit 0.8.8)
 - [ ] Verlegung: Ebenen, Verlegearten, Leerrohre, Fußboden, eigene Trassen (0.9, 0.10)
 - [ ] Verteiler: alle üblichen Geräte inkl. FI-LS, TE-Belegung (0.8.8)
 - [ ] Prüfen: Absicherung gegen Leistung, Spannungsfall, Ausstattung nach DIN 18015-2 (0.12)
